@@ -1,0 +1,557 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raisoni Pune-AI Academic Workbench 2026 — Prompt Skills Basics</title>
+  <style>
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body { margin: 0; background-color: #f8fafc; color: #0f172a; -webkit-font-smoothing: antialiased; }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 0.25rem; color: #0f172a; }
+    h1, h2, h3, p { margin: 0; }
+    button, input { font-family: inherit; font-size: 100%; color: inherit; }
+
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .z-40 { z-index: 40; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .w-9 { width: 2.25rem; }
+    .h-9 { height: 2.25rem; }
+    .block { display: block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none !important; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .place-items-center { place-items: center; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-5 { column-gap: 1.25rem; }
+    .gap-y-1\.5 { row-gap: 0.375rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pb-14 { padding-bottom: 3.5rem; }
+
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.5rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: 0.04em; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .leading-relaxed { line-height: 1.625; }
+
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/90 { background-color: rgba(255, 255, 255, 0.92); }
+    .bg-blue-50 { background-color: #eff6ff; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .text-white { color: #ffffff; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-900 { color: #0f172a; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-amber-700 { color: #b45309; }
+    .text-amber-900 { color: #78350f; }
+    .text-emerald-700 { color: #047857; }
+
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t-4 { border-top-width: 4px; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-blue-200 { border-color: #bfdbfe; }
+    .border-blue-600 { border-color: #2563eb; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-500 { border-color: #f59e0b; }
+    .border-emerald-600 { border-color: #059669; }
+    .border-rose-500 { border-color: #f43f5e; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05); }
+    .shadow { box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.08); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08); }
+    .overflow-hidden { overflow: hidden; }
+    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    .bg-brand-grad { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #4f46e5 100%); }
+    .bg-hero-grad { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 58%, #eef2ff 100%); }
+    .transition-all { transition: all 0.2s ease; }
+    .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -6px rgba(29, 78, 216, 0.14); }
+
+    @keyframes cardRise { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { 0% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes softFloat { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-8px,6px) scale(1.04); } }
+    .animate-rise { animation: cardRise 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .animate-pop { animation: popIn 0.22s ease-out both; }
+    .hero-orb { position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; border-radius: 9999px; background: radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 72%); pointer-events: none; animation: softFloat 7s ease-in-out infinite; }
+
+    .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.48rem 0.9rem; border-radius: 0.55rem; font-size: 0.84rem; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; transition: all 0.16s ease; text-decoration: none; }
+    .btn:hover { background: #f1f5f9; transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); border-color: #1d4ed8; color: #ffffff; box-shadow: 0 2px 8px -2px rgba(29, 78, 216, 0.4); }
+    .btn-primary:hover { background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%); color: #ffffff; }
+    .btn-sm { padding: 0.34rem 0.72rem; font-size: 0.79rem; }
+
+    .badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.18rem 0.58rem; border-radius: 9999px; font-size: 0.72rem; font-weight: 600; border: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; }
+    .badge-blue { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .badge-green { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .badge-amber { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+
+    .anatomy-pill { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 0.75rem; padding: 0.72rem 0.85rem; text-align: left; cursor: pointer; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anatomy-pill:hover { border-color: #93c5fd; background: #eff6ff; transform: translateY(-2px); }
+    .anatomy-pill.active { border-color: #1d4ed8; background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color: #ffffff; box-shadow: 0 6px 14px -4px rgba(29, 78, 216, 0.38); transform: translateY(-2px); }
+    .anatomy-pill .ap-k { font-size: 0.69rem; opacity: 0.8; text-transform: uppercase; font-weight: 700; }
+    .anatomy-pill .ap-t { font-size: 0.94rem; font-weight: 700; margin-top: 0.1rem; }
+
+    .code-wrap { background: #0f172a; border-radius: 0.75rem; overflow: hidden; border: 1px solid #1e293b; margin: 0.65rem 0; box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.25); }
+    .code-bar { background: #1e293b; padding: 0.5rem 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-bottom: 1px solid #334155; }
+    .code-label { font-size: 0.75rem; font-weight: 600; color: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .copy-btn { background: #334155; color: #f8fafc; border: 1px solid #475569; border-radius: 0.4rem; padding: 0.26rem 0.68rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .copy-btn:hover { background: #1d4ed8; border-color: #2563eb; }
+    .copy-btn.copied { background: #059669; border-color: #059669; transform: scale(1.04); }
+    pre.code-pre { margin: 0; padding: 0.95rem 1.05rem; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; max-height: 440px; overflow-y: auto; }
+
+    .toggle-row { display: flex; align-items: flex-start; gap: 0.65rem; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.7rem 0.85rem; background: #f8fafc; cursor: pointer; transition: all 0.16s ease; }
+    .toggle-row:hover { border-color: #93c5fd; background: #eff6ff; }
+    .toggle-row input[type="checkbox"] { margin-top: 0.2rem; accent-color: #1d4ed8; width: 16px; height: 16px; }
+
+    .upload-label { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.34rem 0.72rem; border-radius: 0.55rem; font-size: 0.79rem; font-weight: 600; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; cursor: pointer; }
+    .upload-label input[type="file"] { display: none; }
+    .preview-box { border: 1px solid #bfdbfe; border-radius: 0.75rem; background: #ffffff; overflow: hidden; animation: popIn 0.22s ease-out both; }
+    .preview-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.6rem 0.9rem; background: #eff6ff; border-bottom: 1px solid #bfdbfe; font-size: 0.8rem; }
+    .table-scroll { overflow-x: auto; max-height: 340px; }
+    table.preview-tbl { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
+    table.preview-tbl th, table.preview-tbl td { border: 1px solid #e2e8f0; padding: 0.38rem 0.55rem; text-align: left; white-space: nowrap; max-width: 250px; overflow: hidden; text-overflow: ellipsis; }
+    table.preview-tbl th { background: #f8fafc; font-weight: 700; position: sticky; top: 0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-brand-grad text-white grid place-items-center font-extrabold text-sm shadow-md">5P</div>
+        <div>
+          <div class="font-bold text-base text-slate-900 tracking-tight">Prompt Skills Basics — Companion Guide</div>
+          <div class="text-xs text-slate-500">Tailwind UI &bull; Standalone Offline 5-Part Prompt Trainer &amp; Live KPI Preview</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a class="btn" href="index.html">&larr; Full Raisoni Pune-AI Academic Workbench 2026 (31 Cases)</a>
+        <a class="btn btn-primary" href="Split_Data_Files/Institute_KPIs.xlsx" download>Download Institute_KPIs.xlsx</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-amber-50 border-b border-amber-200 px-5 py-2" role="note" aria-label="Workshop Ground Rules">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-amber-900">
+      <span class="font-bold uppercase tracking-wide text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">Ground Rules</span>
+      <span class="inline-flex items-center gap-1.5"><span class="inline-grid place-items-center rounded-full font-bold text-white" style="width:18px;height:18px;background:#b45309;font-size:0.7rem;">1</span> Fictional sample data only — never upload real PII</span>
+      <span class="inline-flex items-center gap-1.5"><span class="inline-grid place-items-center rounded-full font-bold text-white" style="width:18px;height:18px;background:#b45309;font-size:0.7rem;">2</span> Anonymise before any real institutional use</span>
+      <span class="inline-flex items-center gap-1.5"><span class="inline-grid place-items-center rounded-full font-bold text-white" style="width:18px;height:18px;background:#b45309;font-size:0.7rem;">3</span> Human decides — AI assists, never auto-decides</span>
+      <span class="inline-flex items-center gap-1.5"><span class="inline-grid place-items-center rounded-full font-bold text-white" style="width:18px;height:18px;background:#b45309;font-size:0.7rem;">4</span> Verify every number, calculation &amp; citation</span>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-5 pt-6 pb-14 animate-rise">
+    <div class="relative overflow-hidden bg-hero-grad border border-blue-200 rounded-2xl p-6 mb-5 shadow flex flex-wrap justify-between items-center gap-4">
+      <div class="hero-orb"></div>
+      <div class="relative">
+        <span class="badge badge-blue mb-2">Standalone Shareable Primer</span>
+        <h1 class="text-2xl font-bold text-slate-900 mb-1 tracking-tight">Master the 5-Part Academic Prompt Structure</h1>
+        <p class="text-sm text-slate-600 max-w-3xl leading-relaxed">Inspect <code>Split_Data_Files/Institute_KPIs.xlsx</code> (or upload your own anonymised <code>.xlsx</code> / <code>.csv</code>), compare weak vs. structured prompts, and build custom 5-Part prompts without embedding data rows.</p>
+      </div>
+      <div class="relative">
+        <a class="btn btn-primary" href="Split_Data_Files/Institute_KPIs.xlsx" download>Download Institute_KPIs.xlsx</a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+      <div class="bg-white border border-slate-200 border-t-4 border-blue-600 rounded-xl p-4 shadow-sm hover-lift transition-all">
+        <div class="text-xs font-bold uppercase tracking-wide text-blue-700 mb-1">What</div>
+        <p class="text-sm text-slate-600">A 5-Part blueprint (Role, Context, Task, Output Format, Controls) that separates instructions from attached spreadsheet data.</p>
+      </div>
+      <div class="bg-white border border-slate-200 border-t-4 border-amber-500 rounded-xl p-4 shadow-sm hover-lift transition-all">
+        <div class="text-xs font-bold uppercase tracking-wide text-amber-700 mb-1">Problem</div>
+        <p class="text-sm text-slate-600">Vague prompts yield unverified summaries, miss reverse-direction KPIs (e.g., backlog counts), or leak un-anonymised records into prompts.</p>
+      </div>
+      <div class="bg-white border border-slate-200 border-t-4 border-emerald-600 rounded-xl p-4 shadow-sm hover-lift transition-all">
+        <div class="text-xs font-bold uppercase tracking-wide text-emerald-700 mb-1">Benefit</div>
+        <p class="text-sm text-slate-600">Repeatable, auditable executive dashboards and a live offline 10-row <code>.xlsx</code> / <code>.csv</code> previewer you can share with any colleague.</p>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
+      <h2 class="text-lg font-bold text-slate-900 mb-3">Interactive 5-Part Anatomy (Click any part)</h2>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 mb-3" id="anatomy-strip"></div>
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-slate-900" id="anatomy-detail"></div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
+      <h2 class="text-lg font-bold text-slate-900 mb-1">Live 10-Row <code>Institute_KPIs.xlsx</code> Preview &amp; Custom Upload Widget</h2>
+      <p class="text-sm text-slate-500 mb-3">Pure-JS ZIP/Deflate XLSX + RFC-4180 CSV parser running 100% locally in your browser (capped at 10 rows per sheet with total row count shown).</p>
+      <div class="flex flex-wrap gap-2 items-center p-3 bg-slate-50 border border-dashed border-slate-300 rounded-xl mb-3" style="border-style:dashed;border-color:#cbd5e1;">
+        <a class="btn btn-sm" href="Split_Data_Files/Institute_KPIs.xlsx" download>Download Institute_KPIs.xlsx</a>
+        <label class="upload-label">Upload Anonymised .xlsx/.csv <input type="file" accept=".xlsx,.csv" id="custom-upload" /></label>
+        <button class="btn btn-sm btn-primary" id="toggle-preview-btn">Hide 10-Row Preview</button>
+      </div>
+      <div id="kpi-preview-mount"></div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
+      <h2 class="text-lg font-bold text-slate-900 mb-3">Before vs. After on Case #1 (Zero Hardcoded Data Rows)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 border-t-4 border-rose-500 rounded-xl p-4 shadow-sm">
+          <div class="flex justify-between items-center mb-2">
+            <strong class="text-sm text-slate-900">Before: Weak One-Liner</strong>
+            <span class="badge badge-amber">Unstructured</span>
+          </div>
+          <div class="code-wrap">
+            <div class="code-bar"><span class="code-label">weak_prompt.txt</span><button class="copy-btn" data-copy-id="weak-code">Copy</button></div>
+            <pre class="code-pre" id="weak-code">Look at the attached KPI spreadsheet and tell me how our institute is doing this month and what we should fix.</pre>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Misses column semantics (<code>Status</code>, <code>Target</code>, <code>Benchmark</code>, <code>Owner</code>), skips independent &gt;10% checks, and lacks verification controls.</p>
+        </div>
+        <div class="bg-white border border-slate-200 border-t-4 border-emerald-600 rounded-xl p-4 shadow-sm">
+          <div class="flex justify-between items-center mb-2">
+            <strong class="text-sm text-slate-900">After: Structured 5-Part Prompt</strong>
+            <span class="badge badge-green">Auditable</span>
+          </div>
+          <div class="code-wrap">
+            <div class="code-bar"><span class="code-label">case1_5part_prompt.txt</span><button class="copy-btn" data-copy-id="strong-code">Copy</button></div>
+            <pre class="code-pre" id="strong-code"></pre>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">References the attached workbook and columns cleanly, enforces arithmetic checks, and keeps human leadership in charge.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
+      <h2 class="text-lg font-bold text-slate-900 mb-1">Complete Combined 5-Part Prompt Builder</h2>
+      <p class="text-sm text-slate-500 mb-3">Toggle any component on or off to inspect how each part improves output reliability.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-2.5" id="builder-toggles"></div>
+        <div>
+          <div class="code-wrap" style="margin-top:0;">
+            <div class="code-bar">
+              <span class="code-label" id="builder-count">5 / 5 parts active</span>
+              <button class="copy-btn" data-copy-id="builder-output">Copy Combined Prompt</button>
+            </div>
+            <pre class="code-pre" id="builder-output"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+
+    function inflateRawFallback(src) {
+      let pos = 0, bitBuf = 0, bitCnt = 0;
+      const out = [];
+      function needBits(n) { while (bitCnt < n) { if (pos >= src.length) throw new Error("Unexpected end of deflate stream"); bitBuf |= src[pos++] << bitCnt; bitCnt += 8; } }
+      function readBits(n) { needBits(n); const val = bitBuf & ((1 << n) - 1); bitBuf >>>= n; bitCnt -= n; return val; }
+      function buildTree(lengths) {
+        const maxLen = Math.max(1, ...lengths), blCount = new Int32Array(maxLen + 1);
+        for (let i = 0; i < lengths.length; i++) if (lengths[i] > 0) blCount[lengths[i]]++;
+        const nextCode = new Int32Array(maxLen + 1); let code = 0;
+        for (let bits = 1; bits <= maxLen; bits++) { code = (code + blCount[bits - 1]) << 1; nextCode[bits] = code; }
+        const table = new Map();
+        for (let n = 0; n < lengths.length; n++) { const len = lengths[n]; if (len > 0) { table.set((len << 16) | nextCode[len], n); nextCode[len]++; } }
+        return { table, maxLen };
+      }
+      function decodeSym(tree) {
+        let code = 0;
+        for (let len = 1; len <= tree.maxLen; len++) { code = (code << 1) | readBits(1); const key = (len << 16) | code; if (tree.table.has(key)) return tree.table.get(key); }
+        throw new Error("Invalid Huffman code");
+      }
+      const lenBase = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+      const lenExtra = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+      const distBase = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+      const distExtra = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+      const clOrder = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+      let bfinal = 0;
+      do {
+        bfinal = readBits(1);
+        const btype = readBits(2);
+        if (btype === 0) { bitBuf = 0; bitCnt = 0; const len = src[pos] | (src[pos + 1] << 8); pos += 4; for (let i = 0; i < len; i++) out.push(src[pos++]); }
+        else {
+          let litTree, distTree;
+          if (btype === 1) {
+            const ll = new Array(288).fill(8); for (let i = 144; i <= 255; i++) ll[i] = 9; for (let i = 256; i <= 279; i++) ll[i] = 7;
+            litTree = buildTree(ll); distTree = buildTree(new Array(32).fill(5));
+          } else {
+            const hlit = readBits(5) + 257, hdist = readBits(5) + 1, hclen = readBits(4) + 4;
+            const clLens = new Array(19).fill(0); for (let i = 0; i < hclen; i++) clLens[clOrder[i]] = readBits(3);
+            const clTree = buildTree(clLens), allLens = [];
+            while (allLens.length < hlit + hdist) {
+              const sym = decodeSym(clTree);
+              if (sym < 16) allLens.push(sym);
+              else if (sym === 16) { const r = 3 + readBits(2), p = allLens[allLens.length - 1] || 0; for (let k = 0; k < r; k++) allLens.push(p); }
+              else if (sym === 17) { const r = 3 + readBits(3); for (let k = 0; k < r; k++) allLens.push(0); }
+              else { const r = 11 + readBits(7); for (let k = 0; k < r; k++) allLens.push(0); }
+            }
+            litTree = buildTree(allLens.slice(0, hlit)); distTree = buildTree(allLens.slice(hlit));
+          }
+          while (true) {
+            const sym = decodeSym(litTree);
+            if (sym < 256) out.push(sym); else if (sym === 256) break;
+            else {
+              const li = sym - 257, len = lenBase[li] + readBits(lenExtra[li]);
+              const di = decodeSym(distTree), dist = distBase[di] + readBits(distExtra[di]);
+              for (let k = 0; k < len; k++) out.push(out[out.length - dist]);
+            }
+          }
+        }
+      } while (!bfinal);
+      return new Uint8Array(out);
+    }
+
+    async function inflateDeflateRaw(bytes) {
+      if (typeof DecompressionStream !== "undefined") {
+        try {
+          const ds = new DecompressionStream("deflate-raw");
+          const w = ds.writable.getWriter(); w.write(bytes); w.close();
+          return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+        } catch (_) { return inflateRawFallback(bytes); }
+      }
+      return inflateRawFallback(bytes);
+    }
+
+    async function parseXlsxBuffer(buf) {
+      const bytes = new Uint8Array(buf), dv = new DataView(buf);
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+      if (eocd < 0) throw new Error("Invalid XLSX/ZIP file");
+      const cdCount = dv.getUint16(eocd + 10, true); let cdOff = dv.getUint32(eocd + 16, true);
+      const dec = new TextDecoder("utf-8"), entries = new Map();
+      for (let i = 0; i < cdCount; i++) {
+        if (dv.getUint32(cdOff, true) !== 0x02014b50) break;
+        const method = dv.getUint16(cdOff + 10, true), compSize = dv.getUint32(cdOff + 20, true);
+        const nameLen = dv.getUint16(cdOff + 28, true), extraLen = dv.getUint16(cdOff + 30, true), commentLen = dv.getUint16(cdOff + 32, true);
+        const localOff = dv.getUint32(cdOff + 42, true);
+        const name = dec.decode(bytes.subarray(cdOff + 46, cdOff + 46 + nameLen));
+        cdOff += 46 + nameLen + extraLen + commentLen;
+        if (name.endsWith("/")) continue;
+        const lnl = dv.getUint16(localOff + 26, true), lel = dv.getUint16(localOff + 28, true);
+        const start = localOff + 30 + lnl + lel;
+        entries.set(name, { method, compSlice: bytes.subarray(start, start + compSize) });
+      }
+      async function getText(path) {
+        const e = entries.get(path.replace(/^\/+/, "")); if (!e) return null;
+        return dec.decode(e.method === 0 ? e.compSlice : await inflateDeflateRaw(e.compSlice));
+      }
+      const parser = new DOMParser();
+      const wbDoc = parser.parseFromString(await getText("xl/workbook.xml"), "text/xml");
+      const relsDoc = parser.parseFromString(await getText("xl/_rels/workbook.xml.rels"), "text/xml");
+      const relMap = new Map();
+      for (const r of relsDoc.getElementsByTagName("Relationship")) relMap.set(r.getAttribute("Id"), r.getAttribute("Target"));
+      const sst = [], sstTxt = await getText("xl/sharedStrings.xml");
+      if (sstTxt) {
+        const sstDoc = parser.parseFromString(sstTxt, "text/xml");
+        for (const si of sstDoc.getElementsByTagName("si")) { let s = ""; for (const t of si.getElementsByTagName("t")) s += t.textContent || ""; sst.push(s); }
+      }
+      const sheets = [];
+      for (const sh of wbDoc.getElementsByTagName("sheet")) {
+        const name = sh.getAttribute("name") || "Sheet";
+        const rid = sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id") || sh.getAttribute("r:id");
+        let tgt = (relMap.get(rid) || "").replace(/^\/+/, ""); if (!tgt.startsWith("xl/")) tgt = "xl/" + tgt;
+        const shTxt = await getText(tgt); if (!shTxt) continue;
+        const shDoc = parser.parseFromString(shTxt, "text/xml"), rows = [];
+        for (const rn of shDoc.getElementsByTagName("row")) {
+          const map = new Map(); let maxCol = 0; const cells = rn.getElementsByTagName("c");
+          for (let c = 0; c < cells.length; c++) {
+            const cell = cells[c], letters = (cell.getAttribute("r") || "").replace(/[0-9]/g, "");
+            let idx = 0;
+            if (letters) { for (let k = 0; k < letters.length; k++) idx = idx * 26 + (letters.charCodeAt(k) - 64); idx -= 1; } else idx = c;
+            if (idx + 1 > maxCol) maxCol = idx + 1;
+            const t = cell.getAttribute("t") || "", vEl = cell.getElementsByTagName("v")[0], isEl = cell.getElementsByTagName("is")[0];
+            let val = "";
+            if (t === "s" && vEl) val = sst[parseInt(vEl.textContent, 10)] ?? "";
+            else if (t === "inlineStr" && isEl) { for (const tn of isEl.getElementsByTagName("t")) val += tn.textContent || ""; }
+            else if (vEl) { const raw = vEl.textContent || "", num = Number(raw); val = (!t || t === "n") && Number.isFinite(num) ? String(Number(num.toPrecision(12))) : raw; }
+            map.set(idx, val);
+          }
+          const arr = []; for (let k = 0; k < maxCol; k++) arr.push(map.get(k) ?? ""); rows.push(arr);
+        }
+        sheets.push({ name, headers: rows[0] || [], rows: rows.slice(1, 11), totalRows: Math.max(0, rows.length - 1) });
+      }
+      return sheets;
+    }
+
+    function parseCsvText(text) {
+      const clean = text.replace(/^\uFEFF/, "");
+      const rows = []; let row = [], field = "", inQ = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (inQ) { if (ch === '"') { if (clean[i + 1] === '"') { field += '"'; i++; } else inQ = false; } else field += ch; }
+        else {
+          if (ch === '"') inQ = true;
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\r") { if (clean[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; }
+          else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+          else field += ch;
+        }
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      const nonEmpty = rows.filter(r => r.some(c => c !== ""));
+      return [{ name: "CSV", headers: nonEmpty[0] || [], rows: nonEmpty.slice(1, 11), totalRows: Math.max(0, nonEmpty.length - 1) }];
+    }
+
+    const KPI_FALLBACK = [{"rows":[["New Admissions Confirmed","Admissions","640","610","700","-60","Count","↑","Below Target","Monthly","Admissions","Dean - Admissions","High","680","Increase outreach"],["Applications Received","Admissions","1420","1350","1500","-80","Count","↑","Below Target","Monthly","Admissions","Admission Officer","Medium","1450","Strengthen campaigns"],["Admission Conversion Rate","Admissions","45.1","45.2","50","-4.9","%","→","Below Target","Monthly","Admissions","Admission Officer","High","48","Review conversion funnel"],["Seat Occupancy Rate","Admissions","91","88","95","-4","%","↑","Below Target","Monthly","Admissions","Registrar","High","94","Fill vacant seats"],["First-Year Enrolment","Admissions","520","495","550","-30","Count","↑","Below Target","Monthly","Admissions","Registrar","Medium","535","Follow up pending cases"],["International Student Admissions","Admissions","28","24","35","-7","Count","↑","Below Target","Monthly","International Cell","Director","Medium","30","Expand international outreach"],["Overall Result %","Academic","78","76","82","-4","%","↑","Below Target","Monthly","Academics","Dean - Academics","High","80","Identify weak subjects"],["Average CGPA - Graduating Batch","Academic","7.6","7.4","8","-0.4","CGPA","↑","Below Target","Monthly","Academics","Exam Cell","High","7.8","Academic intervention"],["Students with Backlogs","Academic","84","92","60","24","Count","↓","Above Limit","Monthly","Academics","HODs","High","70","Remedial classes"],["Pass Percentage - UG","Academic","81","79","85","-4","%","↑","Below Target","Monthly","Academics","HOD - UG","High","83","Review performance"]],"name":"Institute KPIs","headers":["Metric","Category","Current Month","Previous Month","Target","Variance vs Target","Unit","Trend","Status","Frequency","Department","Owner","Priority","Benchmark","Action Required",""],"totalRows":43}];
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderPreview(mount, sheets, sourceLabel) {
+      const sh = sheets[0];
+      if (!sh) { mount.innerHTML = `<div class="preview-box"><div class="preview-head">No sheet data found.</div></div>`; return; }
+      const cols = sh.headers || [];
+      const rows = (sh.rows || []).slice(0, 10);
+      const colCount = Math.max(cols.length, ...rows.map(r => r.length), 1);
+      const ths = Array.from({ length: colCount }, (_, i) => `<th>${escapeHtml(cols[i] || ("Col " + (i + 1)))}</th>`).join("");
+      const trs = rows.map(r => `<tr>${Array.from({ length: colCount }, (_, i) => `<td title="${escapeHtml(r[i] ?? "")}">${escapeHtml(r[i] ?? "")}</td>`).join("")}</tr>`).join("");
+      mount.innerHTML = `
+        <div class="preview-box">
+          <div class="preview-head">
+            <div><strong>${escapeHtml(sh.name)}</strong> — Showing first ${rows.length} of <strong>${sh.totalRows}</strong> data rows <span class="text-slate-500">(${escapeHtml(sourceLabel)})</span></div>
+          </div>
+          <div class="table-scroll"><table class="preview-tbl"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>
+        </div>`;
+    }
+
+    const previewMount = document.getElementById("kpi-preview-mount");
+    const toggleBtn = document.getElementById("toggle-preview-btn");
+    const uploadInput = document.getElementById("custom-upload");
+    let previewOpen = true, uploadedFile = null;
+
+    async function loadAndShowPreview() {
+      previewMount.classList.remove("hidden");
+      try {
+        if (uploadedFile) {
+          const lower = uploadedFile.name.toLowerCase();
+          const sheets = lower.endsWith(".csv") ? parseCsvText(await uploadedFile.text()) : await parseXlsxBuffer(await uploadedFile.arrayBuffer());
+          renderPreview(previewMount, sheets, "Uploaded: " + uploadedFile.name);
+          return;
+        }
+        const resp = await fetch("Split_Data_Files/Institute_KPIs.xlsx");
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        renderPreview(previewMount, await parseXlsxBuffer(await resp.arrayBuffer()), "Live parsed from Split_Data_Files/Institute_KPIs.xlsx");
+      } catch (_) {
+        renderPreview(previewMount, KPI_FALLBACK, "Offline snapshot (browser file:// CORS blocked fetch; upload file above to parse live)");
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      previewOpen = !previewOpen;
+      if (previewOpen) { toggleBtn.textContent = "Hide 10-Row Preview"; loadAndShowPreview(); }
+      else { toggleBtn.textContent = "Preview First 10 Rows"; previewMount.classList.add("hidden"); }
+    });
+    uploadInput.addEventListener("change", () => {
+      if (uploadInput.files && uploadInput.files[0]) { uploadedFile = uploadInput.files[0]; previewOpen = true; toggleBtn.textContent = "Hide 10-Row Preview"; loadAndShowPreview(); }
+    });
+    loadAndShowPreview();
+
+    const ANATOMY = [
+      { key: "Role", detail: "<strong>Role</strong> defines domain expertise and decision authority (e.g., <em>'Academic Operations Analyst assisting a College Director'</em>)." },
+      { key: "Context", detail: "<strong>Context</strong> specifies the attached file (<code>Institute_KPIs.xlsx</code>), sheet name, row count, and exact columns — without pasting raw spreadsheet rows." },
+      { key: "Task", detail: "<strong>Task</strong> breaks the instruction into numbered, auditable checks including reverse-directionality KPIs and Status cross-verification." },
+      { key: "Output Format", detail: "<strong>Output Format</strong> locks down reusable dashboard headings and exact table columns." },
+      { key: "Controls", detail: "<strong>Controls</strong> forbid fabricated figures, enforce explicit percentage-gap math, and keep final decisions human-led." }
+    ];
+    let aIdx = 0;
+    const strip = document.getElementById("anatomy-strip");
+    const detail = document.getElementById("anatomy-detail");
+    function drawAnatomy() {
+      strip.innerHTML = ANATOMY.map((a, i) => `
+        <button class="anatomy-pill ${i === aIdx ? "active" : ""}" data-i="${i}">
+          <div class="ap-k">Part ${i + 1}</div>
+          <div class="ap-t">${escapeHtml(a.key)}</div>
+        </button>
+      `).join("");
+      detail.innerHTML = `<div class="animate-pop">${ANATOMY[aIdx].detail}</div>`;
+      strip.querySelectorAll(".anatomy-pill").forEach(b => b.addEventListener("click", () => { aIdx = +b.dataset.i; drawAnatomy(); }));
+    }
+    drawAnatomy();
+
+    const PARTS = [
+      { id: "role", title: "Role", desc: "Sets analyst persona for the College Director.", text: "ROLE:\nAct as an Academic Operations Analyst assisting a College Director with a monthly executive performance review." },
+      { id: "context", title: "Context", desc: "References Institute_KPIs.xlsx & exact column headers (zero rows pasted).", text: "CONTEXT:\nAttached is the anonymised workbook Institute_KPIs.xlsx (sheet 'Institute KPIs', 43 rows) with columns: Metric, Category, Current Month, Previous Month, Target, Variance vs Target, Unit, Trend, Status, Frequency, Department, Owner, Priority, Benchmark, and Action Required." },
+      { id: "task", title: "Task", desc: "Adds category summary, >10% variance check, and Status audit.", text: "TASK:\n1) Summarise institutional performance in 5-7 concise bullets grouped by Category.\n2) Independently flag any metric more than 10% worse than its Target or Benchmark (accounting for reverse-direction metrics such as Students with Backlogs) and compare your flags against the file's Status column, noting any disagreement.\n3) Propose one concrete corrective action per flagged metric citing or updating the named Owner." },
+      { id: "outputFormat", title: "Output Format", desc: "Defines reusable executive dashboard structure.", text: "OUTPUT FORMAT:\nProduce a reusable one-page executive dashboard containing: (a) Category Summary bullets, (b) Priority Flags & Status Audit Table (Metric | Category | Current | Target | % Gap | File Status | Audit Flag | Owner | Action), and (c) Top 3 immediate Director decisions." },
+      { id: "controls", title: "Controls", desc: "Prevents fabricated numbers and preserves human sign-off.", text: "CONTROLS:\nUse only figures present in the attached workbook; do not invent KPIs or targets. Show percentage-gap calculations explicitly and leave final prioritisation to human leadership." }
+    ];
+
+    document.getElementById("strong-code").textContent = PARTS.map(p => p.text).join("\n\n");
+
+    const togglesEl = document.getElementById("builder-toggles");
+    const outEl = document.getElementById("builder-output");
+    const cntEl = document.getElementById("builder-count");
+    const state = { role: true, context: true, task: true, outputFormat: true, controls: true };
+    togglesEl.innerHTML = PARTS.map(p => `
+      <label class="toggle-row">
+        <input type="checkbox" data-p="${p.id}" checked />
+        <div><strong class="block text-sm text-slate-900">${escapeHtml(p.title)}</strong><span class="text-xs text-slate-600">${escapeHtml(p.desc)}</span></div>
+      </label>
+    `).join("");
+    function updateBuilder() {
+      const act = PARTS.filter(p => state[p.id]);
+      cntEl.textContent = `${act.length} / 5 parts active`;
+      outEl.textContent = act.length ? act.map(p => p.text).join("\n\n") : "(Enable at least one part on the left.)";
+    }
+    togglesEl.querySelectorAll("input").forEach(cb => cb.addEventListener("change", () => { state[cb.dataset.p] = cb.checked; updateBuilder(); }));
+    updateBuilder();
+
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-copy-id]");
+      if (!btn) return;
+      const el = document.getElementById(btn.getAttribute("data-copy-id"));
+      if (!el) return;
+      try { await navigator.clipboard.writeText(el.textContent); } catch (_) {}
+      const orig = btn.textContent;
+      btn.textContent = "Copied!"; btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1500);
+    });
+  })();
+  </script>
+</body>
+</html>
